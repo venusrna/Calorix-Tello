@@ -10,6 +10,23 @@ import {
 } from "../../config/api";
 import "./AuthGate.css";
 
+const RUTAS_POR_ROL = {
+  paciente: "/paciente",
+  nutriologa: "/consultorio",
+  admin: "/admin",
+};
+
+function dirigirPorRol(usuario) {
+  const destino = RUTAS_POR_ROL[usuario && usuario.rol];
+  if (!destino) return;
+
+  const actual = window.location.pathname.replace(/\/+$/, "") || "/";
+  const objetivo = destino.replace(/\/+$/, "") || "/";
+  if (actual === objetivo || actual.startsWith(objetivo + "/")) return;
+
+  window.location.replace(objetivo + "/");
+}
+
 function AuthGate({ children, permitirSetup = true }) {
   const [estado, setEstado] = useState("cargando");
   const [correo, setCorreo] = useState("");
@@ -39,6 +56,7 @@ function AuthGate({ children, permitirSetup = true }) {
             const datos = await verificar.json();
             if (!activo) return;
             setSession(getToken(), datos.usuario);
+            dirigirPorRol(datos.usuario);
             setEstado("listo");
             return;
           }
@@ -111,6 +129,7 @@ function AuthGate({ children, permitirSetup = true }) {
       }
 
       setSession(datos.token, datos.usuario);
+      dirigirPorRol(datos.usuario);
       setPassword("");
       setConfirmacion("");
       setEstado("listo");

@@ -2,12 +2,8 @@ import { NavLink } from 'react-router-dom';
 import { getUsuario, LOGOUT_EVENT } from '@calorix/shared';
 
 const enlaces = [
-  { ruta: '/', texto: 'Mi perfil' },
   { ruta: '/resumen', texto: 'Resumen' },
-  { ruta: '/citas', texto: 'Mis evaluaciones' },
-  { ruta: '/plan', texto: 'Mi plan' },
   { ruta: '/mensajes', texto: 'Mensajes' },
-  { ruta: '/nutritips', texto: 'Nutritips' },
   { ruta: '/informacion', texto: 'Información' },
 ];
 
@@ -27,7 +23,6 @@ function PatientLayout({ children }) {
             <NavLink
               key={enlace.ruta}
               to={enlace.ruta}
-              end={enlace.ruta === '/'}
               className={({ isActive }) => (isActive ? 'paciente-link activo' : 'paciente-link')}
             >
               {enlace.texto}
