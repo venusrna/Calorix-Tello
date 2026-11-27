@@ -1,0 +1,173 @@
+/* ======================= */
+/* SOPORTE FLOTANTE */
+/* ======================= */
+
+.support-container {
+  position: fixed;
+
+  right: 24px;
+  bottom: 24px;
+
+  z-index: 999;
+}
+
+/* BOTÓN */
+
+.support-floating {
+  width: 68px;
+  height: 68px;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: rgba(242, 153, 153, .95);
+
+  color: white;
+
+  font-size: 1.3rem;
+
+  cursor: pointer;
+
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 12px 30px rgba(242,153,153,.25),
+    0 4px 12px rgba(0,0,0,.08);
+
+  transition: .35s;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.support-floating:hover {
+  transform: translateY(-5px) scale(1.05);
+
+  background: var(--verde);
+}
+
+/* PANEL */
+
+.support-panel {
+  position: absolute;
+
+  bottom: 85px;
+  right: 0;
+
+  width: 300px;
+
+  background: rgba(255,255,255,.85);
+
+  backdrop-filter: blur(18px);
+
+  border-radius: 28px;
+
+  padding: 18px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+
+  border: 1px solid rgba(217,169,169,.18);
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,.08);
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  transform: translateY(12px) scale(.96);
+
+  transition: .35s;
+}
+
+.support-container:hover .support-panel {
+  opacity: 1;
+
+  visibility: visible;
+
+  transform: translateY(0) scale(1);
+}
+
+/* TARJETAS */
+
+.support-card {
+  background: rgba(242,153,153,.08);
+
+  border-radius: 18px;
+
+  padding: 16px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  transition: .3s;
+}
+
+.support-card:hover {
+  background: rgba(242,153,153,.15);
+
+  transform: translateX(4px);
+}
+
+.support-icon {
+  width: 48px;
+  height: 48px;
+
+  border-radius: 14px;
+
+  background: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--rosa);
+
+  font-size: 1.1rem;
+
+  box-shadow: var(--shadow-sm);
+}
+
+.support-card h4 {
+  color: var(--verde);
+
+  font-size: .85rem;
+
+  margin-bottom: 4px;
+
+  letter-spacing: .5px;
+}
+
+.support-card p {
+  color: #555;
+
+  font-size: .9rem;
+
+  line-height: 1.4;
+
+  word-break: break-word;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  .support-floating {
+    width: 60px;
+    height: 60px;
+
+    font-size: 1.1rem;
+  }
+
+  .support-panel {
+    width: 260px;
+  }
+
+}

@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --verde: #428C8C;
+  --rosa: #F29999;
+  --rosa-suave: #D9A9A9;
+  --gris: #F2F2F2;
+  --negro: #0D0D0D;
+
+  --shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+  --shadow-green:
+    0 10px 30px rgba(66, 140, 140, 0.18);
+
+  --radius: 22px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Outfit", sans-serif;
+
+  background: #FAF7F7;
+
+  color: var(--negro);
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-container {
+  flex: 1;
+  display: flex;
+
+  padding: 20px;
+  gap: 20px;
+}
+
+.content {
+  flex: 1;
+
+  background: white;
+
+  border-radius: 28px;
+
+  padding: 40px;
+
+  box-shadow: var(--shadow-md);
+}
+
+.content h1 {
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+}
+
+.content p {
+  color: #666;
+  font-size: 1rem;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gris);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--verde);
+  border-radius: 999px;
+}

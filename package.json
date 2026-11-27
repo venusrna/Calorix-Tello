@@ -25,6 +25,10 @@
     "install:backend": "npm --prefix backend install",
     "postinstall": "npm run install:backend",
     "build": "react-scripts build",
+    "build:shared": "npm --prefix frontend/shared run build",
+    "install:apps": "node scripts/install-all.js",
+    "build:apps": "node scripts/build-all.js",
+    "verify:estructura": "node scripts/verify.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
