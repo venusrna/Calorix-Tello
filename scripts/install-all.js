@@ -3,12 +3,12 @@ const { spawnSync } = require('child_process');
 
 const raiz = path.resolve(__dirname, '..');
 const pasos = [
-  ['npm', ['install']],
+  ['npm', ['install', '--ignore-scripts']],
   ['npm', ['--prefix', 'backend', 'install']],
+  ['npm', ['run', 'build:shared']],
   ['npm', ['--prefix', 'frontend/administrador', 'install']],
   ['npm', ['--prefix', 'frontend/consultorio/nutriologa', 'install']],
   ['npm', ['--prefix', 'frontend/consultorio/pacientes', 'install']],
-  ['npm', ['run', 'build:shared']],
 ];
 
 let fallo = false;

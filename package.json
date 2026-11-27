@@ -28,6 +28,7 @@
     "build:shared": "npm --prefix frontend/shared run build",
     "install:apps": "node scripts/install-all.js",
     "build:apps": "node scripts/build-all.js",
+    "build:produccion": "npm run build:apps && npm run build",
     "verify:estructura": "node scripts/verify.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
