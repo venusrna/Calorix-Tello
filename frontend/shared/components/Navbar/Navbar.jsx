@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { getUsuario, LOGOUT_EVENT } from "../../config/api";
 import "./Navbar.css";
 
-function Navbar() {
+function Navbar({ rutaTips = "/nutritips" }) {
   const navigate = useNavigate();
   const [activeDropdown, setActiveDropdown] = useState(null);
 
@@ -325,7 +325,7 @@ function Navbar() {
                   <p>Usa dos verduras coloridas en tu proxima comida</p>
                   <button 
                     className="btn-saber-mas"
-                    onClick={() => irA("/nutritips")}
+                    onClick={() => irA(rutaTips)}
                   >
                     Saber mas
                   </button>
@@ -337,7 +337,7 @@ function Navbar() {
                   <p>Prueba incluir fruta en tu desayuno esta semana</p>
                   <button 
                     className="btn-saber-mas"
-                    onClick={() => irA("/nutritips")}
+                    onClick={() => irA(rutaTips)}
                   >
                     Saber mas
                   </button>
@@ -349,7 +349,7 @@ function Navbar() {
                   <p>La hidratacion mejora tu concentracion durante el dia</p>
                   <button 
                     className="btn-saber-mas"
-                    onClick={() => irA("/nutritips")}
+                    onClick={() => irA(rutaTips)}
                   >
                     Saber mas
                   </button>

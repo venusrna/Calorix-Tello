@@ -130,6 +130,55 @@ router.get('/citas/historial', async (req, res) => {
   }
 });
 
+router.get('/plan/detalle', async (req, res) => {
+  try {
+    const [planes] = await db.query(
+      `SELECT plan_id FROM plan_nutricional
+       WHERE paciente_id = ? AND plan_vigente = 1
+       ORDER BY plan_id DESC
+       LIMIT 1`,
+      [req.pacienteId]
+    );
+
+    if (planes.length === 0) {
+      return res.json({ menus: [], tiempos_comida: [] });
+    }
+
+    const planId = planes[0].plan_id;
+    const [menus] = await db.query(
+      'SELECT * FROM menu_opciones WHERE plan_id = ?',
+      [planId]
+    );
+
+    const idsMenus = menus.map((menu) => menu.menu_opcion_id);
+    if (idsMenus.length > 0) {
+      const [alimentos] = await db.query(
+        `SELECT mta.*, sa.nombre_alimento, sa.unidad_medida, tc.nombre_tiempo
+         FROM menu_tiempo_alimentos mta
+         JOIN smae_alimentos sa ON mta.smae_alimento_id = sa.smae_alimento_id
+         JOIN plan_tiempos_comida tc ON mta.tiempo_comida_id = tc.tiempo_comida_id
+         WHERE mta.menu_opcion_id IN (?)
+         ORDER BY tc.orden_comida ASC`,
+        [idsMenus]
+      );
+      const porMenu = new Map();
+      for (const alimento of alimentos) {
+        const destino = porMenu.get(alimento.menu_opcion_id) || [];
+        destino.push(alimento);
+        porMenu.set(alimento.menu_opcion_id, destino);
+      }
+      for (const menu of menus) menu.alimentos = porMenu.get(menu.menu_opcion_id) || [];
+    } else {
+      for (const menu of menus) menu.alimentos = [];
+    }
+
+    return res.json({ plan_id: planId, menus, tiempos_comida: [] });
+  } catch (error) {
+    console.error('Error al obtener el detalle del plan del paciente:', error);
+    return res.status(500).json({ error: 'No se pudo consultar el detalle de tu plan' });
+  }
+});
+
 router.get('/plan', async (req, res) => {
   try {
     const [planes] = await db.query(

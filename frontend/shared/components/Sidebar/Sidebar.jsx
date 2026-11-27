@@ -1,39 +1,25 @@
 import "./Sidebar.css";
 import { Link } from "react-router-dom";
 
-function Sidebar() {
+const ENLACES_POR_DEFECTO = [
+  { ruta: '/', texto: 'Principal' },
+  { ruta: '/pacientes', texto: 'Pacientes' },
+  { ruta: '/finanzas', texto: 'Finanzas' },
+  { ruta: '/mensajes', texto: 'Mensajes' },
+  { ruta: '/nutritips', texto: 'Nutritips' },
+  { ruta: '/informacion', texto: 'Información' },
+  { ruta: '/membresia', texto: 'Mi suscripción' },
+];
+
+function Sidebar({ enlaces = ENLACES_POR_DEFECTO }) {
   return (
     <aside className="sidebar">
       <ul>
-
-        <li>
-          <Link to="/">Principal</Link>
-        </li>
-
-        <li>
-          <Link to="/pacientes">Pacientes</Link>
-        </li>
-
-        <li>
-          <Link to="/finanzas">Finanzas</Link>
-        </li>
-
-        <li>
-          <Link to="/mensajes">Mensajes</Link>
-        </li>
-
-        <li>
-          <Link to="/nutritips">Nutritips</Link>
-        </li>
-
-        <li>
-          <Link to="/informacion">Información</Link>
-        </li>
-
-        <li>
-          <Link to="/membresia">Mi suscripción</Link>
-        </li>
-
+        {enlaces.map((enlace) => (
+          <li key={enlace.ruta}>
+            <Link to={enlace.ruta}>{enlace.texto}</Link>
+          </li>
+        ))}
       </ul>
     </aside>
   );

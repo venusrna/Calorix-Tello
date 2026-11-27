@@ -1,0 +1,260 @@
+import { useState, useEffect } from "react";
+import "./Resumen.css";
+import {
+  apiJson,
+  formatDateLocal,
+  toNullableNumber,
+  BodyModelViewer,
+} from "@calorix/shared";
+
+function Resumen() {
+  const [perfil, setPerfil] = useState(null);
+  const [resumen, setResumen] = useState(null);
+  const [detallePlan, setDetallePlan] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    let activo = true;
+
+    async function cargarResumenPlan() {
+      setLoading(true);
+      setError(null);
+      setResumen(null);
+      setDetallePlan(null);
+
+      try {
+        const datosPerfil = await apiJson("/mi/perfil");
+        if (!activo) return;
+        setPerfil(datosPerfil);
+
+        let datos;
+        try {
+          datos = await apiJson("/mi/plan");
+        } catch (falloPlan) {
+          if (activo) {
+            setError("No tienes un plan nutricional vigente registrado aún.");
+          }
+          return;
+        }
+
+        if (!activo) return;
+        setResumen(datos);
+
+        try {
+          const detalle = await apiJson("/mi/plan/detalle");
+          if (activo) setDetallePlan(detalle);
+        } catch (falloDetalle) {
+          console.error("Error al cargar menús del plan:", falloDetalle.message);
+        }
+      } catch (err) {
+        if (activo) {
+          console.error("Error al cargar resumen:", err.message);
+          setError(err.message);
+        }
+      } finally {
+        if (activo) setLoading(false);
+      }
+    }
+
+    cargarResumenPlan();
+    return () => { activo = false; };
+  }, []);
+
+  const handleExportPDF = () => {
+    window.print();
+  };
+
+  return (
+    <div className="resumen">
+
+      <div style={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        flexWrap: "wrap",
+        gap: "1rem",
+        marginBottom: "1.5rem",
+        background: "white",
+        padding: "1rem 1.5rem",
+        borderRadius: "14px",
+        boxShadow: "0 2px 10px rgba(0,0,0,0.05)"
+      }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <label style={{ fontWeight: 600, color: "#2d6a4f" }}>Paciente:</label>
+          <strong>{perfil ? `${perfil.nombre_completo} (${perfil.codigo_expediente})` : "Tu expediente"}</strong>
+        </div>
+
+        {resumen && (
+          <span style={{ fontSize: "0.9rem", color: "#666" }}>
+            Cita #{resumen.numero_cita} del {formatDateLocal(resumen.fecha_cita)} | Plan: <strong>{resumen.tipo_plan}</strong>
+          </span>
+        )}
+      </div>
+
+      {loading ? (
+        <div className="card" style={{ textAlign: "center", padding: "3rem" }}>
+          <p style={{ color: "#2d6a4f", fontSize: "1.2rem", fontWeight: 600 }}>Cargando resumen nutricional desde la base de datos...</p>
+        </div>
+      ) : error ? (
+        <div className="card" style={{ textAlign: "center", padding: "2.5rem" }}>
+          <p style={{ color: "#d32f2f", fontSize: "1.1rem" }}>{error}</p>
+          <p style={{ color: "#777", fontSize: "0.9rem" }}>Tu nutrióloga puede registrar el plan desde el consultorio.</p>
+        </div>
+      ) : resumen ? (
+        <>
+          <section className="stats-grid">
+
+            <div className="card stat-card">
+              <h3>Peso Actual</h3>
+              <span className="number">{resumen.peso_actual_kg} kg</span>
+              <p>Meta: {resumen.peso_meta_kg ? `${resumen.peso_meta_kg} kg` : "Por definir"}</p>
+            </div>
+
+            <div className="card stat-card">
+              <h3>Gasto Energético / TMB</h3>
+              <span className="number">{resumen.tasa_metabolica_basal_kcal || "--"}</span>
+              <p>GET: {resumen.gasto_energetico_total_kcal ? `${resumen.gasto_energetico_total_kcal} kcal` : "Calculado en cita"}</p>
+            </div>
+
+            <div className="card stat-card">
+              <h3>% Grasa Corporal</h3>
+              <span className="number">{resumen.porcentaje_grasa ? `${resumen.porcentaje_grasa}%` : "--"}</span>
+              <p>Masa Grasa: {resumen.masa_grasa_kg ? `${resumen.masa_grasa_kg} kg` : "--"}</p>
+            </div>
+
+            <div className="card stat-card">
+              <h3>Masa Muscular</h3>
+              <span className="number">{resumen.masa_muscular_esqueletica_kg ? `${resumen.masa_muscular_esqueletica_kg} kg` : "--"}</span>
+              <p>Músculo esquelético</p>
+            </div>
+
+            <div className="card stat-card">
+              <h3>Meta Calórica Diaria</h3>
+              <span className="number">{(toNullableNumber(resumen.kcal_meta_diaria) ?? 0).toFixed(0)} kcal</span>
+              <p>Plan vigente activo</p>
+            </div>
+
+          </section>
+
+          <section className="dashboard-grid">
+
+            <div className="card modelo-card">
+              <div className="section-header">
+                <h2>Visualización de Composición Corporal</h2>
+              </div>
+
+              <div className="model-placeholder">
+                <BodyModelViewer />
+
+                <div className="model-info">
+                  <div className="info-chip">
+                    Grasa: {resumen.masa_grasa_kg ? `${resumen.masa_grasa_kg} kg (${resumen.porcentaje_grasa}%)` : "—"}
+                  </div>
+                  <div className="info-chip">
+                    Músculo: {resumen.masa_muscular_esqueletica_kg ? `${resumen.masa_muscular_esqueletica_kg} kg` : "—"}
+                  </div>
+                  <div className="info-chip">
+                    Enfoque: {resumen.tipo_plan}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="card equivalentes-card">
+              <h2>Equivalentes Diarios del Plan Vigente (SMAE)</h2>
+
+              <div className="table-container">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Grupo de Alimento</th>
+                      <th>Subgrupo</th>
+                      <th>Raciones/Día</th>
+                      <th>Kcal Calculadas</th>
+                      <th>Proteínas (g)</th>
+                      <th>Lípidos (g)</th>
+                      <th>Hidratos C. (g)</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {resumen.equivalencias_smae && resumen.equivalencias_smae.length > 0 ? (
+                      resumen.equivalencias_smae.map((eq, idx) => (
+                        <tr key={idx}>
+                          <td><strong>{eq.nombre_grupo}</strong> ({eq.codigo_grupo})</td>
+                          <td>{eq.subgrupo || "General"}</td>
+                          <td><strong style={{ color: "#2d6a4f", fontSize: "1.05rem" }}>{eq.equivalentes_diarios}</strong></td>
+                          <td>{eq.kcal_calculadas} kcal</td>
+                          <td>{eq.proteina_calculada_g} g</td>
+                          <td>{eq.lipidos_calculados_g} g</td>
+                          <td>{eq.hc_calculados_g} g</td>
+                        </tr>
+                      ))
+                    ) : (
+                      <tr>
+                        <td colSpan="7" style={{ textAlign: "center", color: "#777" }}>
+                          No hay equivalencias registradas para este plan.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="card recomendaciones-card">
+              <h2>Diagnóstico y Recomendaciones de la Nutrióloga</h2>
+              <textarea
+                value={
+                  resumen.recomendaciones_nutriologa
+                    ? `Diagnóstico:\n${resumen.diagnostico_nutricional || "No especificado"}\n\nRecomendaciones:\n${resumen.recomendaciones_nutriologa}`
+                    : (resumen.diagnostico_nutricional || "Sin notas registradas.")
+                }
+                readOnly
+              />
+            </div>
+
+            <div className="card menus-card">
+              <div className="section-header">
+                <h2>Menús Sugeridos y Tiempos de Comida</h2>
+                <div className="export-actions">
+                  <button onClick={handleExportPDF}>
+                    Imprimir / Exportar PDF
+                  </button>
+                </div>
+              </div>
+
+              {Array.isArray(detallePlan?.menus) && detallePlan.menus.length > 0 ? (
+                <div className="menus-grid">
+                  {detallePlan.menus.map((menu) => (
+                    <div className="menu-box" key={menu.menu_opcion_id}>
+                      <h3>{menu.nombre_opcion || "Opción de menú"}</h3>
+                      <ul>
+                        {(menu.alimentos || []).length > 0
+                          ? menu.alimentos.map((alimento) => (
+                              <li key={alimento.menu_tiempo_alimento_id}>
+                                {alimento.nombre_alimento} ({alimento.unidad_medida || "ración"})
+                              </li>
+                            ))
+                          : <li>Sin alimentos registrados en esta opción.</li>}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p style={{ color: "#777", textAlign: "center", padding: "1.5rem 0" }}>
+                  No hay menús registrados para tu plan vigente.
+                </p>
+              )}
+            </div>
+
+          </section>
+        </>
+      ) : null}
+
+    </div>
+  );
+}
+
+export default Resumen;
