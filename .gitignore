@@ -21,6 +21,7 @@
 backend/.env
 backend/.env.*
 !backend/.env.example
+!backend/scripts/.env.admin.example
 Thumbs.db
 *.db
 .env.local

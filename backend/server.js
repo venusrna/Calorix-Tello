@@ -16,6 +16,7 @@ const planesRoutes = require('./routes/planes');
 const finanzasRoutes = require('./routes/finanzas');
 const catalogosRoutes = require('./routes/catalogos');
 const smaeRoutes = require('./routes/smae');
+const adminRoutes = require('./routes/admin');
 const { requireAuth } = require('./utils/auth');
 
 const app = express();
@@ -52,6 +53,9 @@ app.get('/api', (req, res) => {
 
 // Rutas públicas de autenticación
 app.use('/api/auth', authRoutes);
+
+// Panel de administración (solo rol admin)
+app.use('/api/admin', adminRoutes);
 
 // Registro de rutas protegidas por módulo
 app.use('/api/pacientes', requireAuth, pacientesRoutes);

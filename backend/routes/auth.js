@@ -7,7 +7,9 @@ const { authLimiter, setupLimiter } = require('../utils/limits');
 // GET /api/auth/status - Indica si falta configurar la cuenta inicial
 router.get('/status', async (req, res) => {
   try {
-    const [usuarios] = await db.query('SELECT usuario_id, password_hash FROM clinica_usuarios');
+    const [usuarios] = await db.query(
+      "SELECT usuario_id, password_hash FROM clinica_usuarios WHERE rol = 'nutriologa'"
+    );
     const needsSetup =
       usuarios.length === 0 ||
       usuarios.every((u) => !u.password_hash || u.password_hash === 'default_hash');
@@ -29,7 +31,9 @@ router.post('/setup', setupLimiter, async (req, res) => {
       });
     }
 
-    const [usuarios] = await db.query('SELECT usuario_id, password_hash FROM clinica_usuarios');
+    const [usuarios] = await db.query(
+      "SELECT usuario_id, password_hash FROM clinica_usuarios WHERE rol = 'nutriologa'"
+    );
     const yaConfigurado = usuarios.some(
       (u) => u.password_hash && u.password_hash !== 'default_hash'
     );
