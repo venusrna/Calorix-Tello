@@ -1,0 +1,189 @@
+.admin-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f5f6f8;
+  color: #212b36;
+}
+
+.admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 28px;
+  background: #1f3a5f;
+  color: #fff;
+}
+
+.admin-marca {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.admin-marca span {
+  font-weight: 400;
+  opacity: 0.8;
+  margin-left: 6px;
+}
+
+.admin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1;
+}
+
+.admin-link {
+  color: #dce7f5;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.admin-link.activo {
+  background: #fff;
+  color: #1f3a5f;
+  font-weight: 600;
+}
+
+.admin-sesion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+
+.admin-sesion button {
+  background: transparent;
+  border: 1px solid #c8d8ec;
+  color: #fff;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.admin-contenido {
+  flex: 1;
+  padding: 28px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.admin-panel {
+  background: #fff;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 2px 10px rgba(20, 40, 70, 0.08);
+}
+
+.admin-panel h1 {
+  margin-top: 0;
+  color: #1f3a5f;
+}
+
+.admin-intro {
+  color: #5b6b7f;
+}
+
+.admin-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.admin-tarjeta {
+  background: #eef3fa;
+  border-radius: 8px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-tarjeta strong {
+  font-size: 1.8rem;
+  color: #1f3a5f;
+}
+
+.admin-formulario {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.admin-formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+.admin-formulario input,
+.admin-tabla input,
+.admin-tabla select {
+  padding: 8px;
+  border: 1px solid #bcc8d8;
+  border-radius: 6px;
+}
+
+.admin-formulario button,
+.admin-tabla button {
+  align-self: end;
+  background: #1f3a5f;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+
+.admin-tabla {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.admin-tabla table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-tabla th,
+.admin-tabla td {
+  border-bottom: 1px solid #dde3eb;
+  padding: 8px;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+.admin-tabla td input,
+.admin-tabla td select {
+  max-width: 170px;
+}
+
+.admin-aviso {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #eef3fa;
+}
+
+.admin-aviso.error {
+  background: #fdecea;
+  color: #9b1c1c;
+}
+
+.admin-aviso.ok {
+  background: #e6f4ea;
+  color: #1b4332;
+}
+
+.admin-footer {
+  padding: 16px 28px;
+  background: #16283f;
+  color: #c8d8ec;
+  text-align: center;
+  font-size: 0.85rem;
+}
