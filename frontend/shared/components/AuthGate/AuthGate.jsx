@@ -56,7 +56,6 @@ function AuthGate({ children, permitirSetup = true }) {
             const datos = await verificar.json();
             if (!activo) return;
             setSession(getToken(), datos.usuario);
-            dirigirPorRol(datos.usuario);
             setEstado("listo");
             return;
           }
@@ -129,7 +128,7 @@ function AuthGate({ children, permitirSetup = true }) {
       }
 
       setSession(datos.token, datos.usuario);
-      dirigirPorRol(datos.usuario);
+      if (!esSetup) dirigirPorRol(datos.usuario);
       setPassword("");
       setConfirmacion("");
       setEstado("listo");

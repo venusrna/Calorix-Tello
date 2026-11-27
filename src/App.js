@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 
 import "./App.css";
+import { getUsuario } from "./config/api";
 
 import Navbar from "./components/Navbar/Navbar";
 import Sidebar from "./components/Sidebar/Sidebar";
@@ -17,6 +18,23 @@ import Informacion from "./pages/Informacion/Informacion";
 import Membresia from "./pages/Membresia/Membresia";
 
 function App() {
+  const usuario = getUsuario();
+
+  if (usuario && usuario.rol === "paciente") {
+    return (
+      <div className="auth-pantalla">
+        <div className="auth-tarjeta">
+          <div className="auth-logo">CALORIX</div>
+          <h1>Acceso no permitido</h1>
+          <p className="auth-subtitulo">
+            Esta aplicación corresponde al consultorio. Tu área es la de pacientes.
+          </p>
+          <a className="auth-boton" href="/paciente/">Ir a mi área</a>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="app">
 
