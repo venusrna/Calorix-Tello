@@ -1,8 +1,22 @@
-import React from 'react';
-import { API_URL } from '@calorix/shared';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import PatientLayout from './components/PatientLayout';
+import Perfil from './pages/Perfil';
+import Citas from './pages/Citas';
+import Plan from './pages/Plan';
+import Finanzas from './pages/Finanzas';
 
 function App() {
-  return <div className="app">Calorix · Pacientes · API {API_URL}</div>;
+  return (
+    <PatientLayout>
+      <Routes>
+        <Route path="/" element={<Perfil />} />
+        <Route path="/citas" element={<Citas />} />
+        <Route path="/plan" element={<Plan />} />
+        <Route path="/finanzas" element={<Finanzas />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </PatientLayout>
+  );
 }
 
 export default App;

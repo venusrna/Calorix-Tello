@@ -17,7 +17,8 @@ const finanzasRoutes = require('./routes/finanzas');
 const catalogosRoutes = require('./routes/catalogos');
 const smaeRoutes = require('./routes/smae');
 const adminRoutes = require('./routes/admin');
-const { requireAuth } = require('./utils/auth');
+const miRoutes = require('./routes/mi');
+const { requireAuth, requireRole } = require('./utils/auth');
 
 const app = express();
 
@@ -60,13 +61,16 @@ app.use('/api/auth', authRoutes);
 // Panel de administración (solo rol admin)
 app.use('/api/admin', adminRoutes);
 
-// Registro de rutas protegidas por módulo
-app.use('/api/pacientes', requireAuth, pacientesRoutes);
-app.use('/api/citas', requireAuth, citasRoutes);
-app.use('/api/planes', requireAuth, planesRoutes);
-app.use('/api/finanzas', requireAuth, finanzasRoutes);
-app.use('/api/catalogos', requireAuth, catalogosRoutes);
-app.use('/api/smae', requireAuth, smaeRoutes);
+// Área del paciente: el identificador se deriva siempre del token, nunca del cliente
+app.use('/api/mi', requireAuth, requireRole('paciente'), miRoutes);
+
+// Registro de rutas clínicas (solo personal nutriólogo o administración)
+app.use('/api/pacientes', requireAuth, requireRole('nutriologa', 'admin'), pacientesRoutes);
+app.use('/api/citas', requireAuth, requireRole('nutriologa', 'admin'), citasRoutes);
+app.use('/api/planes', requireAuth, requireRole('nutriologa', 'admin'), planesRoutes);
+app.use('/api/finanzas', requireAuth, requireRole('nutriologa', 'admin'), finanzasRoutes);
+app.use('/api/catalogos', requireAuth, requireRole('nutriologa', 'admin'), catalogosRoutes);
+app.use('/api/smae', requireAuth, requireRole('nutriologa', 'admin'), smaeRoutes);
 
 // Manejo centralizado de errores 404 exclusivo para rutas de la API
 app.use('/api', (req, res) => {

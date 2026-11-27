@@ -10,7 +10,7 @@ import {
 } from "../../config/api";
 import "./AuthGate.css";
 
-function AuthGate({ children }) {
+function AuthGate({ children, permitirSetup = true }) {
   const [estado, setEstado] = useState("cargando");
   const [correo, setCorreo] = useState("");
   const [password, setPassword] = useState("");
@@ -28,7 +28,7 @@ function AuthGate({ children }) {
         const estadoAuth = await respuesta.json().catch(() => ({}));
         if (!activo) return;
 
-        if (estadoAuth.needsSetup) {
+        if (estadoAuth.needsSetup && permitirSetup) {
           setEstado("setup");
           return;
         }

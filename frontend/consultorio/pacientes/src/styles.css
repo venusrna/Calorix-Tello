@@ -1,0 +1,188 @@
+.paciente-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f4f7f5;
+  color: #1f2d27;
+}
+
+.paciente-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 28px;
+  background: #2d6a4f;
+  color: #fff;
+}
+
+.paciente-marca {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.paciente-marca span {
+  font-weight: 400;
+  opacity: 0.8;
+  margin-left: 6px;
+}
+
+.paciente-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1;
+}
+
+.paciente-link {
+  color: #e8f3ed;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.paciente-link.activo {
+  background: #fff;
+  color: #1b4332;
+  font-weight: 600;
+}
+
+.paciente-sesion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+
+.paciente-sesion button {
+  background: transparent;
+  border: 1px solid #d8e9df;
+  color: #fff;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.paciente-contenido {
+  flex: 1;
+  padding: 28px;
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.paciente-panel {
+  background: #fff;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 2px 10px rgba(21, 54, 39, 0.08);
+}
+
+.paciente-panel h1 {
+  margin-top: 0;
+  color: #1b4332;
+}
+
+.paciente-intro {
+  color: #52796f;
+}
+
+.paciente-datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.paciente-datos div {
+  background: #edf5f0;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.paciente-datos dt {
+  font-size: 0.8rem;
+  color: #52796f;
+}
+
+.paciente-datos dd {
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+
+.paciente-formulario {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.paciente-formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+.paciente-formulario input {
+  padding: 9px;
+  border: 1px solid #b7cdbf;
+  border-radius: 6px;
+}
+
+.paciente-formulario button,
+.paciente-panel > button {
+  align-self: end;
+  background: #2d6a4f;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.paciente-tabla {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+.paciente-tabla table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.paciente-tabla th,
+.paciente-tabla td {
+  border-bottom: 1px solid #dce8e1;
+  padding: 10px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.paciente-tabla th {
+  color: #1b4332;
+}
+
+.paciente-aviso {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #edf5f0;
+}
+
+.paciente-aviso.error {
+  background: #fdecea;
+  color: #9b1c1c;
+}
+
+.paciente-aviso.ok {
+  background: #e6f4ea;
+  color: #1b4332;
+}
+
+.paciente-footer {
+  padding: 16px 28px;
+  background: #1b4332;
+  color: #d8e9df;
+  text-align: center;
+  font-size: 0.85rem;
+}
