@@ -1,0 +1,100 @@
+const fs = require('fs');
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
+
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
+const db = require('./db');
+const { generalLimiter } = require('./utils/limits');
+
+// Importar rutas de cada módulo
+const authRoutes = require('./routes/auth');
+const pacientesRoutes = require('./routes/pacientes');
+const citasRoutes = require('./routes/citas');
+const planesRoutes = require('./routes/planes');
+const finanzasRoutes = require('./routes/finanzas');
+const catalogosRoutes = require('./routes/catalogos');
+const smaeRoutes = require('./routes/smae');
+const { requireAuth } = require('./utils/auth');
+
+const app = express();
+
+// Middlewares globales
+app.set('trust proxy', 1);
+
+const corsOrigin = process.env.CORS_ORIGIN;
+app.use(
+  cors({
+    origin: corsOrigin ? corsOrigin.split(',').map((o) => o.trim()) : false,
+  })
+);
+app.use(helmet());
+app.use(express.json({ limit: '1mb' }));
+app.use(generalLimiter);
+
+// Ruta base de estado de la API
+app.get('/api', (req, res) => {
+  res.json({
+    mensaje: 'API Calorix - Consultorio de Nutrición Integral',
+    estado: 'en línea',
+    version: '1.0.0',
+    modulos: [
+      '/api/pacientes',
+      '/api/citas',
+      '/api/planes',
+      '/api/finanzas',
+      '/api/catalogos',
+      '/api/smae'
+    ]
+  });
+});
+
+// Rutas públicas de autenticación
+app.use('/api/auth', authRoutes);
+
+// Registro de rutas protegidas por módulo
+app.use('/api/pacientes', requireAuth, pacientesRoutes);
+app.use('/api/citas', requireAuth, citasRoutes);
+app.use('/api/planes', requireAuth, planesRoutes);
+app.use('/api/finanzas', requireAuth, finanzasRoutes);
+app.use('/api/catalogos', requireAuth, catalogosRoutes);
+app.use('/api/smae', requireAuth, smaeRoutes);
+
+// Manejo centralizado de errores 404 exclusivo para rutas de la API
+app.use('/api', (req, res) => {
+  res.status(404).json({ error: 'Ruta no encontrada en la API de Calorix' });
+});
+
+// Servir frontend compilado (React build) y fallback SPA compatible con Express 5
+const buildPath = path.join(__dirname, '../build');
+const indexHtmlPath = path.join(buildPath, 'index.html');
+if (fs.existsSync(indexHtmlPath)) {
+  app.use(express.static(buildPath));
+
+  app.get('/{*splat}', (req, res) => {
+    res.sendFile(indexHtmlPath);
+  });
+}
+
+// Manejo centralizado de errores 500
+app.use((err, req, res, next) => {
+  console.error('Error interno del servidor:', err);
+  res.status(500).json({ error: 'Ocurrió un error inesperado en el servidor' });
+});
+
+const PORT = process.env.PORT || 3001;
+
+app.listen(PORT, async () => {
+  console.log(`====================================================`);
+  console.log(` Servidor Calorix backend corriendo en el puerto ${PORT}`);
+  console.log(`====================================================`);
+  
+  // Verificación inicial de conexión a la base de datos MySQL
+  try {
+    await db.query('SELECT 1');
+    console.log(` Conexión exitosa con la base de datos MySQL (${process.env.DB_NAME || process.env.MYSQLDATABASE || 'conectada'})`);
+  } catch (error) {
+    console.error(` Error al conectar con la base de datos MySQL:`, error.message);
+  }
+});

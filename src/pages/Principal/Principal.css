@@ -1,0 +1,872 @@
+/* Principal.css */
+.principal {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* CARDS BASE */
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* BUTTONS */
+.btn {
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.primary {
+  background: #66bb6a;
+  color: white;
+}
+
+.primary:hover {
+  transform: translateY(-2px);
+  background: #4caf50;
+}
+
+.secondary {
+  background: #f48fb1;
+  color: white;
+}
+
+.secondary:hover {
+  transform: translateY(-2px);
+  background: #f06292;
+}
+
+/* CITAS */
+.citas-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+}
+
+.table th {
+  text-align: left;
+  padding: 10px;
+  color: #2e7d32;
+  border-bottom: 2px solid #e8f5e9;
+}
+
+.table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.empty-row td {
+  text-align: center;
+  padding: 40px;
+}
+
+/* FLOW */
+.flow-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.step-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.step-header h2 {
+  color: #2e7d32;
+  font-size: 20px;
+}
+
+.steps span {
+  margin: 0 4px;
+  padding: 6px 12px;
+  border-radius: 50%;
+  background: #eee;
+  font-weight: 600;
+}
+
+.steps .active {
+  background: #66bb6a;
+  color: white;
+}
+
+/* STEP 1 */
+.patient-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e8f5e9;
+}
+
+.avatar-placeholder {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #c8e6c9;
+}
+
+.patient-card h3 {
+  color: #2e7d32;
+  margin: 0;
+}
+
+.patient-card p {
+  color: #666;
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+.clinical-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.info-block {
+  background: #fafafa;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.info-block h4 {
+  color: #2e7d32;
+  margin: 0 0 8px 0;
+  font-size: 14px;
+}
+
+.info-block p {
+  margin: 4px 0;
+  font-size: 13px;
+  color: #555;
+}
+
+.info-block strong {
+  color: #333;
+}
+
+.evolution-preview {
+  margin: 16px 0;
+  padding: 12px;
+  background: #f1f8e9;
+  border-radius: 12px;
+}
+
+.evolution-preview h4 {
+  color: #2e7d32;
+  margin: 0 0 8px 0;
+  font-size: 14px;
+}
+
+.evolution-badges {
+  display: flex;
+  gap: 12px;
+}
+
+.badge {
+  padding: 4px 12px;
+  background: #e8f5e9;
+  border-radius: 20px;
+  font-size: 12px;
+  color: #2e7d32;
+}
+
+/* STEP 2 - MEDICIÓN */
+.status-text {
+  margin: 10px 0;
+  color: #666;
+  text-align: center;
+}
+
+.waiting {
+  font-weight: 600;
+  color: #66bb6a;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.metric {
+  background: #f7f7f7;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.metric span {
+  display: block;
+  margin-bottom: 6px;
+  color: #555;
+}
+
+.bar {
+  height: 6px;
+  background: #ddd;
+  margin-top: 5px;
+  border-radius: 10px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.alerts {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.alert {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.green {
+  background: #c8e6c9;
+  color: #2e7d32;
+}
+
+.yellow {
+  background: #fff9c4;
+  color: #f9a825;
+}
+
+.red {
+  background: #ffcdd2;
+  color: #c62828;
+}
+
+/* STEP 3 - PLAN NUTRICIONAL */
+.comparison-table {
+  margin-bottom: 20px;
+  overflow-x: auto;
+}
+
+.comparison-table h3 {
+  color: #2e7d32;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.table-compare {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fafafa;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.table-compare th,
+.table-compare td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.table-compare th {
+  background: #e8f5e9;
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.table-compare td.down {
+  color: #4caf50;
+  font-weight: 600;
+}
+
+.table-compare td.up {
+  color: #f44336;
+  font-weight: 600;
+}
+
+.plan-box {
+  background: #f7faf7;
+  border: 1px solid #e6efe6;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.plan-box h3 {
+  color: #2e7d32;
+  margin: 0 0 8px 0;
+  font-size: 14px;
+}
+
+.plan-box input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.plan-box input:focus {
+  border-color: #66bb6a;
+}
+
+.step-card select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  background: white;
+  outline: none;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.macros {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.macros input {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  text-align: center;
+  font-weight: 600;
+}
+
+.macros input:focus {
+  border-color: #f48fb1;
+  outline: none;
+}
+
+.smae {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.smae-card {
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 13px;
+  color: #2e7d32;
+  transition: 0.2s;
+}
+
+.smae-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+.clinical-justification-box {
+  margin: 16px 0;
+}
+
+.clinical-justification-box h4 {
+  color: #2e7d32;
+  margin: 0 0 8px 0;
+  font-size: 14px;
+}
+
+.auto-text {
+  background: #e8f5e9;
+  border-left: 4px solid #66bb6a;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #2e7d32;
+  font-weight: 500;
+  margin: 0;
+}
+
+.step-card textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  outline: none;
+  resize: vertical;
+  font-family: inherit;
+  box-sizing: border-box;
+  margin: 16px 0;
+}
+
+.step-card textarea:focus {
+  border-color: #66bb6a;
+}
+
+/* STEP 4 - MENÚS */
+.search {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  box-sizing: border-box;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.menu-card {
+  background: #fafafa;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.menu-placeholder {
+  height: 60px;
+  background: #e8f5e9;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.line {
+  height: 8px;
+  background: #ddd;
+  margin: 5px 0;
+  border-radius: 6px;
+}
+
+.line.short {
+  width: 60%;
+}
+
+.menu-card .btn {
+  margin-top: 10px;
+  width: 100%;
+}
+
+.auto-distribution {
+  margin: 16px 0;
+  padding: 16px;
+  background: #f1f8e9;
+  border-radius: 12px;
+}
+
+.auto-distribution h4 {
+  color: #2e7d32;
+  margin: 0 0 12px 0;
+  font-size: 14px;
+}
+
+.meal-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.meal {
+  padding: 8px;
+  background: white;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.meal strong {
+  color: #2e7d32;
+}
+
+.final-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.final-buttons .btn {
+  flex: 1;
+  min-width: 100px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .clinical-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .smae {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .final-buttons {
+    flex-direction: column;
+  }
+
+  .final-buttons .btn {
+    width: 100%;
+  }
+}
+
+/*
+--------------------------------------
+*/
+
+/* ================= MODALES ================= */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.small-modal {
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.small-modal h3 {
+  color: #2e7d32;
+  margin-top: 0;
+}
+
+.small-modal p {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.large-modal {
+  width: 95%;
+  max-width: 850px;
+}
+
+.large-modal h3 {
+  color: #2e7d32;
+  border-bottom: 2px solid #e8f5e9;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+/* Acciones en Modal */
+.modal-actions-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-actions-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  border-top: 1px solid #eee;
+  padding-top: 16px;
+}
+
+.btn.outline {
+  background: transparent;
+  color: #666;
+  border: 1px solid #ccc;
+}
+
+.btn.outline:hover {
+  background: #f5f5f5;
+  transform: translateY(0);
+}
+
+/* Formularios dentro del Modal */
+.clinical-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-section h4 {
+  color: #1b5e20;
+  background: #e8f5e9;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+
+.form-section h5 {
+  color: #4caf50;
+  margin: 16px 0 10px 0;
+  font-size: 14px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.clinical-form input,
+.clinical-form select,
+.clinical-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 13px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.clinical-form input:focus,
+.clinical-form select:focus,
+.clinical-form textarea:focus {
+  border-color: #66bb6a;
+  outline: none;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.checkbox-grid label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #444;
+}
+
+.mt-2 { margin-top: 12px; }
+.mt-3 { margin-top: 20px; }
+.note { font-size: 12px; color: #888; font-style: italic; }
+
+.search-input-modal {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.search-input-modal:focus {
+  border-color: #66bb6a;
+  outline: none;
+}
+
+
+/**/
+
+/* Botón Agregar Cita debajo de la tabla */
+.add-cita-bottom {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #e8f5e9;
+}
+
+.add-cita-bottom .btn {
+  min-width: 200px;
+  font-size: 15px;
+  padding: 12px 24px;
+}
+
+/* ================= STEP 2 - MEDICIÓN CORPORAL ================= */
+
+.status-text {
+  margin: 10px 0 20px 0;
+  color: #666;
+  text-align: center;
+}
+
+.status-text p:first-child {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.waiting {
+  font-weight: 600;
+  color: #66bb6a;
+  font-size: 16px;
+}
+
+.metric strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  color: #333;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.alerts {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+
+.alert.green {
+  background: #c8e6c9;
+  color: #2e7d32;
+}
+
+.alert.yellow {
+  background: #fff9c4;
+  color: #f9a825;
+}
+
+.alert.red {
+  background: #ffcdd2;
+  color: #c62828;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ================= STEP 3 - PLAN NUTRICIONAL ================= */
+
+.comparison-table {
+  margin-bottom: 20px;
+  overflow-x: auto;
+}
+
+.step-card select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  background: white;
+  outline: none;
+  font-weight: 500;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.macros input {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.step-card textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  outline: none;
+  resize: vertical;
+  font-family: inherit;
+  box-sizing: border-box;
+  margin: 16px 0;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .smae {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .macros {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================= STEP 4 - MENÚS ================= */
+
+.search {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+.auto-distribution h4 {
+  color: #2e7d32;
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .final-buttons {
+    flex-direction: column;
+  }
+
+  .final-buttons .btn {
+    width: 100%;
+  }
+}

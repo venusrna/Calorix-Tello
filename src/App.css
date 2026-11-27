@@ -1,38 +1,80 @@
-.App {
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --verde: #428C8C;
+  --rosa: #F29999;
+  --rosa-suave: #D9A9A9;
+  --gris: #F2F2F2;
+  --negro: #0D0D0D;
+
+  --shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+  --shadow-green:
+    0 10px 30px rgba(66, 140, 140, 0.18);
+
+  --radius: 22px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+body {
+  font-family: "Outfit", sans-serif;
+
+  background: #FAF7F7;
+
+  color: var(--negro);
 }
 
-.App-header {
-  background-color: #282c34;
+.app {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.main-container {
+  flex: 1;
+  display: flex;
+
+  padding: 20px;
+  gap: 20px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.content {
+  flex: 1;
+
+  background: white;
+
+  border-radius: 28px;
+
+  padding: 40px;
+
+  box-shadow: var(--shadow-md);
+}
+
+.content h1 {
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+}
+
+.content p {
+  color: #666;
+  font-size: 1rem;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gris);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--verde);
+  border-radius: 999px;
 }

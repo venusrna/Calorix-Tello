@@ -1,23 +1,50 @@
-import logo from './logo.svg';
-import './App.css';
+import { Routes, Route } from "react-router-dom";
+
+import "./App.css";
+
+import Navbar from "./components/Navbar/Navbar";
+import Sidebar from "./components/Sidebar/Sidebar";
+import Footer from "./components/Footer/Footer";
+import Button from "./components/Button/Button";
+
+import Principal from "./pages/Principal/Principal";
+import Pacientes from "./pages/Pacientes/Pacientes";
+import Resumen from "./pages/Resumen/Resumen";
+import Reportes from "./pages/Reportes/Reportes";
+import Mensajes from "./pages/Mensajes/Mensajes";
+import Nutritips from "./pages/Nutritips/Nutritips";
+import Informacion from "./pages/Informacion/Informacion";
+import Membresia from "./pages/Membresia/Membresia";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app">
+
+      <Navbar />
+
+      <div className="main-container">
+
+        <Sidebar />
+
+        <main className="content">
+          <Routes>
+            <Route path="/" element={<Principal />} />
+            <Route path="/pacientes" element={<Pacientes />} />
+            <Route path="/resumen" element={<Resumen />} />
+            <Route path="/reportes" element={<Reportes />} />
+            <Route path="/mensajes" element={<Mensajes />} />
+            <Route path="/nutritips" element={<Nutritips />} />
+            <Route path="/informacion" element={<Informacion />} />
+            <Route path="/membresia" element={<Membresia />} />
+          </Routes>
+        </main>
+
+      </div>
+
+      <Button />
+
+      <Footer />
+
     </div>
   );
 }
