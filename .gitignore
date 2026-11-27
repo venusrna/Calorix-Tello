@@ -4,6 +4,7 @@
 /node_modules
 /backend/node_modules
 /backend/build
+/backend/data/
 frontend/**/node_modules/
 frontend/**/build/
 frontend/shared/dist/

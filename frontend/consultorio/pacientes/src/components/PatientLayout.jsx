@@ -3,9 +3,12 @@ import { getUsuario, LOGOUT_EVENT } from '@calorix/shared';
 
 const enlaces = [
   { ruta: '/', texto: 'Mi perfil' },
+  { ruta: '/resumen', texto: 'Resumen' },
   { ruta: '/citas', texto: 'Mis evaluaciones' },
   { ruta: '/plan', texto: 'Mi plan' },
-  { ruta: '/finanzas', texto: 'Mis movimientos' },
+  { ruta: '/mensajes', texto: 'Mensajes' },
+  { ruta: '/nutritips', texto: 'Nutritips' },
+  { ruta: '/informacion', texto: 'Información' },
 ];
 
 function PatientLayout({ children }) {

@@ -6,8 +6,8 @@ Aplicación dividida en **tres frontends independientes**, un **único backend**
 
 | Ruta pública | Proyecto | Rol autorizado | Contenido |
 | --- | --- | --- | --- |
-| `/consultorio` | `frontend/consultorio/nutriologa` | `nutriologa` | Expedientes, evaluaciones, planes, reportes y catálogos |
-| `/paciente` | `frontend/consultorio/pacientes` | `paciente` | Perfil propio, evaluaciones, plan y movimientos propios |
+| `/consultorio` | `frontend/consultorio/nutriologa` | `nutriologa` | Principal, Pacientes, Finanzas, Mensajes, Nutritips, Información (editable) y Mi suscripción |
+| `/paciente` | `frontend/consultorio/pacientes` | `paciente` | Resumen, Perfil, Mis evaluaciones, Mi plan, Mensajes, Nutritips e Información (solo lectura) |
 | `/admin` | `frontend/administrador` | `admin` | Resumen, nutriólogas, cuentas y alta de pacientes |
 | `/` | `src` (legacy) | cualquiera con sesión | Aplicación original, conservada por compatibilidad |
 
@@ -23,6 +23,7 @@ El backend Express (`backend/server.js`) sirve las tres aplicaciones con fallbac
 - `requireRole` en el backend bloquea los módulos por rol:
   - `/api/admin*`: solo `admin`.
   - `/api/mi*`: solo `paciente`.
+  - `/api/informacion`: lectura para `nutriologa`, `paciente` y `admin`; escritura solo `nutriologa`.
   - `/api/pacientes`, `/api/citas`, `/api/planes`, `/api/finanzas`, `/api/catalogos`, `/api/smae`: `nutriologa` o `admin`.
 - Aislamiento de pacientes: `/api/mi` resuelve el `paciente_id` desde `req.user.usuario_id` (token), nunca desde parámetros del cliente. El paciente solo puede actualizar `nombre_completo`, `telefono`, `correo` y `estatura_cm`.
 - Las contraseñas se almacenan con `scrypt` + salt; nunca en texto plano.
@@ -31,8 +32,9 @@ El backend Express (`backend/server.js`) sirve las tres aplicaciones con fallbac
 
 - Públicas: `GET /api/auth/status`, `POST /api/auth/setup`, `POST /api/auth/login`.
 - Admin: `GET /api/admin/status`, `/resumen`, `/usuarios`; `POST /nutriologas`, `/pacientes`, `/usuarios/:id/password`; `PUT /usuarios/:id`.
-- Paciente: `GET /api/mi/perfil`, `/citas`, `/citas/historial`, `/plan`, `/finanzas`; `PUT /api/mi/perfil`.
-- Clínicas: módulos `pacientes`, `citas`, `planes`, `finanzas`, `catalogos`, `smae`.
+- Paciente: `GET /api/mi/perfil`, `/citas`, `/citas/historial`, `/plan`; `PUT /api/mi/perfil`.
+- Compartido: `GET /api/informacion` (los tres roles) y `PUT /api/informacion` (solo `nutriologa`). Se persiste en `backend/data/informacion.json` (o en la ruta de `INFORMACION_FILE`); no modifica MySQL.
+- Clínicas: módulos `pacientes`, `citas`, `planes`, `finanzas`, `catalogos`, `smae`. El módulo de nutrióloga antes llamado `Reportes` ahora es `Finanzas` y usa `/api/finanzas`.
 
 ## Scripts
 

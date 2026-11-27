@@ -18,6 +18,7 @@ const catalogosRoutes = require('./routes/catalogos');
 const smaeRoutes = require('./routes/smae');
 const adminRoutes = require('./routes/admin');
 const miRoutes = require('./routes/mi');
+const informacionRoutes = require('./routes/informacion');
 const { requireAuth, requireRole } = require('./utils/auth');
 
 const app = express();
@@ -45,6 +46,7 @@ app.get('/api', (req, res) => {
       '/api/auth',
       '/api/admin',
       '/api/mi',
+      '/api/informacion',
       '/api/pacientes',
       '/api/citas',
       '/api/planes',
@@ -63,6 +65,9 @@ app.use('/api/admin', adminRoutes);
 
 // Área del paciente: el identificador se deriva siempre del token, nunca del cliente
 app.use('/api/mi', requireAuth, requireRole('paciente'), miRoutes);
+
+// Información del consultorio: lectura para los tres roles, escritura solo nutrióloga
+app.use('/api/informacion', informacionRoutes);
 
 // Registro de rutas clínicas (solo personal nutriólogo o administración)
 app.use('/api/pacientes', requireAuth, requireRole('nutriologa', 'admin'), pacientesRoutes);

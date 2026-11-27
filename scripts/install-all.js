@@ -1,3 +1,4 @@
+const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 
@@ -10,6 +11,23 @@ const pasos = [
   ['npm', ['--prefix', 'frontend/consultorio/nutriologa', 'install']],
   ['npm', ['--prefix', 'frontend/consultorio/pacientes', 'install']],
 ];
+
+const aplicaciones = [
+  'frontend/administrador',
+  'frontend/consultorio/nutriologa',
+  'frontend/consultorio/pacientes',
+];
+
+for (const aplicacion of aplicaciones) {
+  const destino = path.join(raiz, aplicacion, 'node_modules/@calorix/shared');
+  try {
+    const estado = fs.lstatSync(destino);
+    if (estado.isSymbolicLink()) fs.unlinkSync(destino);
+    else fs.rmSync(destino, { recursive: true, force: true });
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+}
 
 let fallo = false;
 for (const [comando, argumentos] of pasos) {

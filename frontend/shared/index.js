@@ -6,4 +6,7 @@ export { default as Sidebar } from './components/Sidebar/Sidebar';
 export { default as Footer } from './components/Footer/Footer';
 export { default as Button } from './components/Button/Button';
 export { default as BodyModelViewer } from './components/BodyModelViewer/BodyModelViewer';
+export { default as Mensajes } from './components/Mensajes/Mensajes';
+export { default as Nutritips } from './components/Nutritips/Nutritips';
+export { default as Informacion } from './components/Informacion/Informacion';
 export { default as RoleGate } from './auth/RoleGate';

@@ -1,14 +1,18 @@
 import { Routes, Route } from "react-router-dom";
 
-import { Navbar, Sidebar, Footer, Button } from "@calorix/shared";
+import {
+  Navbar,
+  Sidebar,
+  Footer,
+  Button,
+  Mensajes,
+  Nutritips,
+  Informacion,
+} from "@calorix/shared";
 
 import Principal from "./pages/Principal/Principal";
 import Pacientes from "./pages/Pacientes/Pacientes";
-import Resumen from "./pages/Resumen/Resumen";
-import Reportes from "./pages/Reportes/Reportes";
-import Mensajes from "./pages/Mensajes/Mensajes";
-import Nutritips from "./pages/Nutritips/Nutritips";
-import Informacion from "./pages/Informacion/Informacion";
+import Finanzas from "./pages/Finanzas/Finanzas";
 import Membresia from "./pages/Membresia/Membresia";
 
 function App() {
@@ -25,11 +29,10 @@ function App() {
           <Routes>
             <Route path="/" element={<Principal />} />
             <Route path="/pacientes" element={<Pacientes />} />
-            <Route path="/resumen" element={<Resumen />} />
-            <Route path="/reportes" element={<Reportes />} />
+            <Route path="/finanzas" element={<Finanzas />} />
             <Route path="/mensajes" element={<Mensajes />} />
             <Route path="/nutritips" element={<Nutritips />} />
-            <Route path="/informacion" element={<Informacion />} />
+            <Route path="/informacion" element={<Informacion editable />} />
             <Route path="/membresia" element={<Membresia />} />
           </Routes>
         </main>

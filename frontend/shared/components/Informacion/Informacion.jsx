@@ -1,44 +1,98 @@
 import { useEffect, useRef, useState } from "react";
+import { apiJson } from "../../config/api";
 import "./Informacion.css";
 
-function Informacion() {
+const CAMPOS = [
+  "consultorio",
+  "horarios",
+  "calle",
+  "ciudad",
+  "estado",
+  "ubicacion",
+  "nombre",
+  "correo",
+  "cedula",
+  "universidad",
+  "experiencia",
+  "informacion",
+];
+
+const VACIO = {
+  consultorio: "",
+  horarios: "",
+  calle: "",
+  ciudad: "",
+  estado: "",
+  ubicacion: "",
+  nombre: "",
+  correo: "",
+  cedula: "",
+  universidad: "",
+  experiencia: "",
+  informacion: "",
+};
+
+function Informacion({ editable = false }) {
   const urlFotoRef = useRef(null);
+  const [isEditing, setIsEditing] = useState(false);
+  const [formData, setFormData] = useState(VACIO);
+  const [fotoPreview, setFotoPreview] = useState("");
+  const [curriculum, setCurriculum] = useState(null);
+  const [cargando, setCargando] = useState(true);
+  const [guardando, setGuardando] = useState(false);
+  const [error, setError] = useState("");
+  const [mensaje, setMensaje] = useState("");
+
+  useEffect(() => {
+    let activo = true;
+
+    apiJson("/informacion")
+      .then((datos) => {
+        if (!activo) return;
+        const cargados = {};
+        for (const campo of CAMPOS) cargados[campo] = datos?.[campo] ?? "";
+        setFormData(cargados);
+        setCargando(false);
+      })
+      .catch((fallo) => {
+        if (!activo) return;
+        setError(fallo.message);
+        setCargando(false);
+      });
+
+    return () => { activo = false; };
+  }, []);
 
   useEffect(() => () => {
     if (urlFotoRef.current) URL.revokeObjectURL(urlFotoRef.current);
   }, []);
-  const [isEditing, setIsEditing] = useState(false);
-
-  const [formData, setFormData] = useState({
-    consultorio: "",
-    horarios: "",
-    calle: "",
-    ciudad: "",
-    estado: "",
-    ubicacion: "",
-    nombre: "",
-    correo: "",
-    cedula: "",
-    universidad: "",
-    experiencia: "",
-    informacion: "",
-  });
-
-  const [fotoPreview, setFotoPreview] = useState("");
-  const [curriculum, setCurriculum] = useState(null);
 
   const handleEditar = () => {
+    setError("");
+    setMensaje("");
     setIsEditing(true);
   };
 
-  const handleGuardar = () => {
-    console.log("Guardar información");
-    setIsEditing(false);
-  };
+  async function handleGuardar() {
+    if (!editable) return;
 
-  const handleCompartirPerfil = () => {
-    console.log("Generar PDF del perfil");
-  };
+    setGuardando(true);
+    setError("");
+    setMensaje("");
+
+    try {
+      const datos = await apiJson("/informacion", {
+        method: "PUT",
+        body: JSON.stringify(formData),
+      });
+      setMensaje(datos.mensaje || "Cambios guardados correctamente.");
+      setIsEditing(false);
+    } catch (fallo) {
+      setError(fallo.message);
+    } finally {
+      setGuardando(false);
+    }
+  }
 
   const handleChange = (e) => {
     setFormData({
@@ -58,11 +112,18 @@ function Informacion() {
 
   const handleCurriculumChange = (e) => {
     const file = e.target.files[0];
-
-    if (file) {
-      setCurriculum(file);
-    }
+    if (file) setCurriculum(file);
   };
+
+  if (cargando) {
+    return (
+      <div className="informacion">
+        <section className="card">
+          <p>Cargando información...</p>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className="informacion">
@@ -74,7 +135,7 @@ function Informacion() {
         </div>
 
         <div className="header-actions">
-          {!isEditing && (
+          {editable && !isEditing && (
             <button className="action-btn" onClick={handleEditar}>
               Editar
             </button>
@@ -82,12 +143,15 @@ function Informacion() {
 
           <button
             className="action-btn secondary-btn"
-            onClick={handleCompartirPerfil}
+            onClick={() => console.log("Generar PDF del perfil")}
           >
             Compartir Perfil
           </button>
         </div>
       </section>
+
+      {mensaje && <p className="info-aviso ok">{mensaje}</p>}
+      {error && <p className="info-aviso error">{error}</p>}
 
       <section className="dashboard-grid">
 
@@ -182,8 +246,9 @@ function Informacion() {
               <button
                 className="action-btn save-btn"
                 onClick={handleGuardar}
+                disabled={guardando}
               >
-                Guardar Cambios
+                {guardando ? "Guardando..." : "Guardar Cambios"}
               </button>
 
             </div>

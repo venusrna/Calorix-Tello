@@ -15,11 +15,7 @@ function Sidebar() {
         </li>
 
         <li>
-          <Link to="/resumen">Resumen</Link>
-        </li>
-
-        <li>
-          <Link to="/reportes">Reportes</Link>
+          <Link to="/finanzas">Finanzas</Link>
         </li>
 
         <li>

@@ -166,3 +166,16 @@
     width: 100%;
   }
 }
+
+.info-aviso {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #edf5f0;
+  color: #1b4332;
+}
+
+.info-aviso.error {
+  background: #fdecea;
+  color: #9b1c1c;
+}

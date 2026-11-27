@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { apiJson, toNullableNumber, formatDateLocal } from "@calorix/shared";
-import "./Reportes.css";
+import "./Finanzas.css";
 
 function fechaHoyLocal() {
   const hoy = new Date();
@@ -10,7 +10,7 @@ function fechaHoyLocal() {
   return `${hoy.getFullYear()}-${mes}-${dia}`;
 }
 
-function Reportes() {
+function Finanzas() {
   // Estados para datos financieros
   const [movimientos, setMovimientos] = useState([]);
   const [resumenMensual, setResumenMensual] = useState([]);
@@ -122,6 +122,8 @@ function Reportes() {
 
   return (
     <div className="reportes">
+
+      <h1>Finanzas</h1>
 
       {/* SECCIÓN ADMINISTRACIÓN FINANCIERA */}
       <section className="card reportes-financieros">
@@ -430,4 +432,4 @@ function Reportes() {
   );
 }
 
-export default Reportes;
+export default Finanzas;
