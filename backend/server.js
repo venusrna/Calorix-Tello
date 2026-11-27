@@ -41,6 +41,9 @@ app.get('/api', (req, res) => {
     estado: 'en línea',
     version: '1.0.0',
     modulos: [
+      '/api/auth',
+      '/api/admin',
+      '/api/mi',
       '/api/pacientes',
       '/api/citas',
       '/api/planes',
@@ -70,7 +73,23 @@ app.use('/api', (req, res) => {
   res.status(404).json({ error: 'Ruta no encontrada en la API de Calorix' });
 });
 
-// Servir frontend compilado (React build) y fallback SPA compatible con Express 5
+// Servir las tres aplicaciones independientes con fallback SPA compatible con Express 5
+const aplicaciones = [
+  { ruta: '/admin', build: path.join(__dirname, '../frontend/administrador/build') },
+  { ruta: '/consultorio', build: path.join(__dirname, '../frontend/consultorio/nutriologa/build') },
+  { ruta: '/paciente', build: path.join(__dirname, '../frontend/consultorio/pacientes/build') },
+];
+
+for (const { ruta, build } of aplicaciones) {
+  const indexHtmlPath = path.join(build, 'index.html');
+  if (!fs.existsSync(indexHtmlPath)) continue;
+
+  app.use(ruta, express.static(build, { index: false }));
+  app.get(ruta, (req, res) => res.sendFile(indexHtmlPath));
+  app.get(`${ruta}/{*splat}`, (req, res) => res.sendFile(indexHtmlPath));
+}
+
+// Compatibilidad: la aplicación original sigue disponible en la raíz
 const buildPath = path.join(__dirname, '../build');
 const indexHtmlPath = path.join(buildPath, 'index.html');
 if (fs.existsSync(indexHtmlPath)) {
