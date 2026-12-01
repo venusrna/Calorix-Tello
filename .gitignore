@@ -25,6 +25,8 @@ frontend/shared/dist/
 backend/.env
 backend/.env.*
 !backend/.env.example
+!backend/.env.railway.example
+!backend/.env.test.example
 !backend/scripts/.env.admin.example
 Thumbs.db
 *.db

@@ -225,20 +225,14 @@ router.put('/:id', async (req, res) => {
   }
 });
 
-// DELETE /api/pacientes/:id - Eliminar o desactivar un paciente
+// DELETE /api/pacientes/:id - Dar de baja lógica a un paciente
 router.delete('/:id', async (req, res) => {
   try {
     const { id } = req.params;
-    const { hardDelete } = req.query;
 
     const [verificar] = await db.query('SELECT paciente_id FROM clinica_pacientes WHERE paciente_id = ?', [id]);
     if (verificar.length === 0) {
       return res.status(404).json({ error: 'Paciente no encontrado' });
-    }
-
-    if (hardDelete === 'true') {
-      await db.query('DELETE FROM clinica_pacientes WHERE paciente_id = ?', [id]);
-      return res.json({ mensaje: 'Paciente eliminado definitivamente de la base de datos' });
     }
 
     await db.query("UPDATE clinica_pacientes SET estatus_paciente = 'inactivo' WHERE paciente_id = ?", [id]);

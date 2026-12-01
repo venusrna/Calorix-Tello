@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const db = require('../db');
 const { hashPassword, requireAuth, requireRole } = require('../utils/auth');
+const { resolverIntentoAdmin } = require('../utils/creacion-recuperacion');
 const {
   normalizeText,
   toPositiveNumber,
@@ -273,6 +274,31 @@ router.post('/pacientes', async (req, res) => {
     return res.status(500).json({ error: 'No se pudo crear el paciente' });
   } finally {
     if (conn) conn.release();
+  }
+});
+
+router.post('/membresia/creacion/:intento_id/resolver', async (req, res) => {
+  const intentoId = toPositiveNumber(req.params.intento_id);
+  if (!intentoId) {
+    return res.status(400).json({ error: 'ID de intento inválido' });
+  }
+
+  const decision = normalizeText(req.body && req.body.decision);
+  if (!['adoptar', 'liberar', 'mantener_incierto'].includes(decision)) {
+    return res.status(400).json({ error: 'Decisión no válida' });
+  }
+
+  try {
+    const resultado = await resolverIntentoAdmin(intentoId, decision, {
+      mp_preapproval_id: normalizeText(req.body && req.body.mp_preapproval_id),
+      evidencia: req.body && req.body.evidencia ? req.body.evidencia : null,
+      motivo: normalizeText(req.body && req.body.motivo),
+      adminId: req.user.usuario_id,
+    });
+    return res.json({ mensaje: 'Resolución registrada', ...resultado });
+  } catch (error) {
+    const status = error && error.status ? error.status : 502;
+    return res.status(status).json({ error: error.message || 'No se pudo resolver el intento' });
   }
 });
 

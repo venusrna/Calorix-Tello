@@ -1,6 +1,7 @@
 const path = require('path');
 const mysql = require('mysql2');
-require('dotenv').config({ path: path.join(__dirname, '.env') });
+const entorno = require('./utils/entorno');
+require('dotenv').config({ path: path.join(__dirname, entorno.archivoEnv()) });
 
 const dbUrl = process.env.MYSQL_URL || process.env.DATABASE_URL;
 let urlConfig = null;

@@ -1,12 +1,15 @@
 const fs = require('fs');
 const path = require('path');
-require('dotenv').config({ path: path.join(__dirname, '.env') });
+const entorno = require('./utils/entorno');
+require('dotenv').config({ path: path.join(__dirname, entorno.archivoEnv()) });
 
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const db = require('./db');
 const { generalLimiter } = require('./utils/limits');
+const { startWebhookWorker } = require('./workers/webhook-worker');
+const { startCobrosWorker } = require('./workers/membresia-cobros-worker');
 
 // Importar rutas de cada módulo
 const authRoutes = require('./routes/auth');
@@ -19,7 +22,10 @@ const smaeRoutes = require('./routes/smae');
 const adminRoutes = require('./routes/admin');
 const miRoutes = require('./routes/mi');
 const informacionRoutes = require('./routes/informacion');
+const membresiaRoutes = require('./routes/membresia');
+const webhookRoutes = require('./routes/webhooks');
 const { requireAuth, requireRole } = require('./utils/auth');
+const { requireAccesoClinico } = require('./utils/acceso');
 
 const app = express();
 
@@ -34,6 +40,7 @@ app.use(
 );
 app.use(helmet());
 app.use(express.json({ limit: '1mb' }));
+app.use('/api/webhooks', webhookRoutes);
 app.use(generalLimiter);
 
 // Ruta base de estado de la API
@@ -52,7 +59,8 @@ app.get('/api', (req, res) => {
       '/api/planes',
       '/api/finanzas',
       '/api/catalogos',
-      '/api/smae'
+      '/api/smae',
+      '/api/webhooks'
     ]
   });
 });
@@ -67,25 +75,29 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/mi', requireAuth, requireRole('paciente'), miRoutes);
 
 // Información del consultorio: lectura para los tres roles, escritura solo nutrióloga
-app.use('/api/informacion', informacionRoutes);
+app.use('/api/informacion', requireAuth, requireRole('nutriologa', 'paciente', 'admin'), requireAccesoClinico, informacionRoutes);
+app.use('/api/membresia', requireAuth, requireRole('nutriologa'), membresiaRoutes);
 
 // Registro de rutas clínicas (solo personal nutriólogo o administración)
-app.use('/api/pacientes', requireAuth, requireRole('nutriologa', 'admin'), pacientesRoutes);
-app.use('/api/citas', requireAuth, requireRole('nutriologa', 'admin'), citasRoutes);
-app.use('/api/planes', requireAuth, requireRole('nutriologa', 'admin'), planesRoutes);
-app.use('/api/finanzas', requireAuth, requireRole('nutriologa', 'admin'), finanzasRoutes);
-app.use('/api/catalogos', requireAuth, requireRole('nutriologa', 'admin'), catalogosRoutes);
-app.use('/api/smae', requireAuth, requireRole('nutriologa', 'admin'), smaeRoutes);
+app.use('/api/pacientes', requireAuth, requireRole('nutriologa', 'admin'), requireAccesoClinico, pacientesRoutes);
+app.use('/api/citas', requireAuth, requireRole('nutriologa', 'admin'), requireAccesoClinico, citasRoutes);
+app.use('/api/planes', requireAuth, requireRole('nutriologa', 'admin'), requireAccesoClinico, planesRoutes);
+app.use('/api/finanzas', requireAuth, requireRole('nutriologa', 'admin'), requireAccesoClinico, finanzasRoutes);
+app.use('/api/catalogos', requireAuth, requireRole('nutriologa', 'admin'), requireAccesoClinico, catalogosRoutes);
+app.use('/api/smae', requireAuth, requireRole('nutriologa', 'admin'), requireAccesoClinico, smaeRoutes);
 
 // Manejo centralizado de errores 404 exclusivo para rutas de la API
 app.use('/api', (req, res) => {
   res.status(404).json({ error: 'Ruta no encontrada en la API de Calorix' });
 });
 
-// Servir las tres aplicaciones independientes con fallback SPA compatible con Express 5
+const nutriologaBuild = entorno.activo() === 'test'
+  ? path.join(__dirname, '../frontend/consultorio/nutriologa/build-test')
+  : path.join(__dirname, '../frontend/consultorio/nutriologa/build');
+
 const aplicaciones = [
   { ruta: '/admin', build: path.join(__dirname, '../frontend/administrador/build') },
-  { ruta: '/consultorio', build: path.join(__dirname, '../frontend/consultorio/nutriologa/build') },
+  { ruta: '/consultorio', build: nutriologaBuild },
   { ruta: '/paciente', build: path.join(__dirname, '../frontend/consultorio/pacientes/build') },
 ];
 
@@ -129,4 +141,6 @@ app.listen(PORT, async () => {
   } catch (error) {
     console.error(` Error al conectar con la base de datos MySQL:`, error.message);
   }
+  startWebhookWorker();
+  startCobrosWorker();
 });
