@@ -1,9 +1,5 @@
 const crypto = require('crypto');
 
-if (!process.env.JWT_SECRET && process.env.NODE_ENV === 'production') {
-  throw new Error('JWT_SECRET es obligatorio en producción');
-}
-
 const JWT_SECRET = process.env.JWT_SECRET || crypto.randomBytes(32).toString('hex');
 
 const TOKEN_TTL_SECONDS = 60 * 60 * 12; // 12 horas
